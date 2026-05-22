@@ -54,6 +54,11 @@ interface AppCopy {
     readonly panelTitle: string
     readonly name: string
     readonly description: string
+    readonly metricsAria: string
+    readonly distanceUnit: string
+    readonly minutesUnit: string
+    readonly riskUnit: string
+    readonly waypointUnit: string
     readonly upload: string
     readonly uploadAria: string
   }
@@ -131,10 +136,15 @@ export const translations: Readonly<Record<Locale, AppCopy>> = {
     },
     route: {
       panelTitle: 'Route intake',
-      name: 'HKSTP to eastern hills lunch run',
-      description: 'Upload the route package when the planning team hands it off. Operators review launch, delivery, and return status from this screen.',
-      upload: 'Import route package',
-      uploadAria: 'Import route package from planning team',
+      name: 'HKSTP to Ting Kok Village lunch run',
+      description: 'Algorithm demo route loaded from the local RFZ-aware planner. Keeta Drone internal aircraft, telemetry, and API data are still marked as unavailable.',
+      metricsAria: 'Algorithm route metrics',
+      distanceUnit: 'km',
+      minutesUnit: 'min',
+      riskUnit: 'risk',
+      waypointUnit: 'pts',
+      upload: 'View route package',
+      uploadAria: 'View generated route package from planning demo',
     },
     interfaces: {
       matsim: 'Traffic simulation',
@@ -155,7 +165,7 @@ export const translations: Readonly<Record<Locale, AppCopy>> = {
     },
     collaboration: {
       routeAlgorithm: 'Route planning team',
-      routeAlgorithmValue: 'handoff pending',
+      routeAlgorithmValue: 'candidate loaded',
       trafficSimulation: 'Traffic simulation team',
       trafficSimulationValue: 'interface reserved',
       restaurantOps: 'Restaurant operations',
@@ -174,7 +184,7 @@ export const translations: Readonly<Record<Locale, AppCopy>> = {
       { label: 'Lunch orders', value: '36', trend: 'next 2 hours' },
       { label: 'Ready fleet', value: '2/3', trend: 'one charging' },
       { label: 'On-time target', value: '98%', trend: 'service SLA' },
-      { label: 'Partner slots', value: '2', trend: 'awaiting handoff' },
+      { label: 'Algorithm route', value: '5.87 km', trend: 'HKSTP to Ting Kok' },
     ],
     timeline: [
       { label: 'Restaurant prep sync' },
@@ -213,10 +223,15 @@ export const translations: Readonly<Record<Locale, AppCopy>> = {
     },
     route: {
       panelTitle: '路线导入',
-      name: '香港科学园至东部山地午餐配送',
-      description: '路线规划团队交付后，运营员在此导入路线包，并查看起飞、送达与返航状态。',
-      upload: '导入路线包',
-      uploadAria: '导入路线规划团队提供的路线包',
+      name: '香港科学园至汀角村午餐配送',
+      description: '已接入本地 RFZ 约束路线规划 demo。Keeta Drone 内部机型、遥测、真实航线与 API 数据仍标记为不可用。',
+      metricsAria: '算法路线指标',
+      distanceUnit: '公里',
+      minutesUnit: '分钟',
+      riskUnit: '风险',
+      waypointUnit: '点',
+      upload: '查看路线包',
+      uploadAria: '查看路线规划 demo 生成的路线包',
     },
     interfaces: {
       matsim: '交通仿真',
@@ -237,7 +252,7 @@ export const translations: Readonly<Record<Locale, AppCopy>> = {
     },
     collaboration: {
       routeAlgorithm: '路线规划团队',
-      routeAlgorithmValue: '等待交付',
+      routeAlgorithmValue: '候选路线已接入',
       trafficSimulation: '交通仿真团队',
       trafficSimulationValue: '接口预留',
       restaurantOps: '餐厅运营',
@@ -256,7 +271,7 @@ export const translations: Readonly<Record<Locale, AppCopy>> = {
       { label: '午餐订单', value: '36', trend: '未来 2 小时' },
       { label: '待命机队', value: '2/3', trend: '1 架充电中' },
       { label: '准点目标', value: '98%', trend: '服务承诺' },
-      { label: '协作槽位', value: '2', trend: '等待交付' },
+      { label: '算法路线', value: '5.87 公里', trend: '科学园至汀角村' },
     ],
     timeline: [
       { label: '餐厅备餐同步' },
@@ -295,10 +310,15 @@ export const translations: Readonly<Record<Locale, AppCopy>> = {
     },
     route: {
       panelTitle: '路線匯入',
-      name: '香港科學園至東部山地午餐配送',
-      description: '路線規劃團隊交付後，營運員在此匯入路線包，並查看起飛、送達與返航狀態。',
-      upload: '匯入路線包',
-      uploadAria: '匯入路線規劃團隊提供的路線包',
+      name: '香港科學園至汀角村午餐配送',
+      description: '已接入本地 RFZ 約束路線規劃 demo。Keeta Drone 內部機型、遙測、真實航線與 API 資料仍標記為不可用。',
+      metricsAria: '演算法路線指標',
+      distanceUnit: '公里',
+      minutesUnit: '分鐘',
+      riskUnit: '風險',
+      waypointUnit: '點',
+      upload: '查看路線包',
+      uploadAria: '查看路線規劃 demo 生成的路線包',
     },
     interfaces: {
       matsim: '交通模擬',
@@ -319,7 +339,7 @@ export const translations: Readonly<Record<Locale, AppCopy>> = {
     },
     collaboration: {
       routeAlgorithm: '路線規劃團隊',
-      routeAlgorithmValue: '等待交付',
+      routeAlgorithmValue: '候選路線已接入',
       trafficSimulation: '交通模擬團隊',
       trafficSimulationValue: '介面預留',
       restaurantOps: '餐廳營運',
@@ -338,7 +358,7 @@ export const translations: Readonly<Record<Locale, AppCopy>> = {
       { label: '午餐訂單', value: '36', trend: '未來 2 小時' },
       { label: '待命機隊', value: '2/3', trend: '1 架充電中' },
       { label: '準點目標', value: '98%', trend: '服務承諾' },
-      { label: '協作槽位', value: '2', trend: '等待交付' },
+      { label: '演算法路線', value: '5.87 公里', trend: '科學園至汀角村' },
     ],
     timeline: [
       { label: '餐廳備餐同步' },

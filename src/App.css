@@ -455,6 +455,33 @@
   line-height: 1.55;
 }
 
+.route-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.route-meta span {
+  min-height: 54px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  padding: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #aeb6c6;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.route-meta strong {
+  color: #ffffff;
+  font-size: 1.05rem;
+  line-height: 1;
+}
+
 .status-chip {
   width: fit-content;
   border-radius: 6px;

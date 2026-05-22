@@ -138,6 +138,35 @@ npm run lint
 
 更新文案時，請同步英文、简体中文、繁體中文。營運大屏上不要直接展示 GEE、Blender、GLB、manifest、prompt 等技術詞，除非新增的是開發者診斷頁。
 
+### 科學園至汀角村路線 Demo
+
+倉庫已接入一個本地演算法 demo，用於展示「香港科學園 → 大埔汀角村」午餐配送場景：
+
+```bash
+python3 science_park_ting_kok_demo.py
+```
+
+輸出檔案：
+
+- `outputs/science_park_ting_kok_route_result.json`
+- `outputs/science_park_ting_kok_route_result.geojson`
+- `public/assets/routes/science_park_ting_kok_route_result.json`
+- `public/assets/routes/science_park_ting_kok_route_result.geojson`
+
+資料邊界：
+
+- `data/geospatial/rfz.geojson` 為本地 RFZ 多邊形資料，路線規劃會作為限制區讀入。
+- 場景中的「低空經濟監管沙盒」按授權營運區處理，否則科學園起點會落在 RFZ 內而無法起飛。
+- Keeta Drone 內部 API、真實航線、機型、遙測、起降點與調度資料仍不可用，demo 中相關欄位均為公開估算或展示假設。
+
+驗證：
+
+```bash
+python3 -m unittest -v
+npm run build
+npm run lint
+```
+
 ### 演算法與後端接入方案
 
 建議不要讓 React 元件直接呼叫原始 API，而是在 `src/services/` 建立資料服務與 adapter：

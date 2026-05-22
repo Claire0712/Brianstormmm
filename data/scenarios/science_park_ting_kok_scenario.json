@@ -1,0 +1,98 @@
+{
+  "scenario_id": "science_park_to_ting_kok_demo",
+  "name": "Hong Kong Science Park to Tai Po Ting Kok Village demo",
+  "description": "Local demo scenario for elderly meal or urgent goods drone delivery. Keeta Drone internal platform, aircraft, API, and real route data are unavailable.",
+  "service_windows": [
+    {
+      "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+      "start": "11:00",
+      "end": "13:00"
+    },
+    {
+      "days": ["monday", "tuesday", "wednesday", "thursday", "friday"],
+      "start": "15:30",
+      "end": "17:00"
+    }
+  ],
+  "graph": {
+    "max_edge_distance_degrees": 0.022,
+    "authorized_rfz_name_keywords": ["低空經濟監管沙盒"]
+  },
+  "task": {
+    "task_id": "HKSTP-TK-001",
+    "start": "hong_kong_science_park",
+    "destination": "ting_kok_village",
+    "urgency_level": 4,
+    "payload_weight_kg": 1.2
+  },
+  "drone": {
+    "drone_id": "demo_drone_001",
+    "current_node": "hong_kong_science_park",
+    "battery_percent": 85.0,
+    "energy_capacity": 100.0,
+    "source": "demo_assumption"
+  },
+  "nodes": [
+    {
+      "node_id": "hong_kong_science_park",
+      "name": "Hong Kong Science Park",
+      "lon": 114.2119,
+      "lat": 22.4257,
+      "kind": "depot",
+      "source": "public_estimate"
+    },
+    {
+      "node_id": "pak_shek_kok_waterfront",
+      "name": "Pak Shek Kok waterfront waypoint",
+      "lon": 114.2150,
+      "lat": 22.4330,
+      "kind": "waypoint",
+      "source": "public_estimate"
+    },
+    {
+      "node_id": "tolo_harbour_south",
+      "name": "Tolo Harbour south waypoint",
+      "lon": 114.2200,
+      "lat": 22.4440,
+      "kind": "waypoint",
+      "source": "demo_assumption"
+    },
+    {
+      "node_id": "tolo_harbour_mid",
+      "name": "Tolo Harbour mid-route waypoint",
+      "lon": 114.2240,
+      "lat": 22.4560,
+      "kind": "waypoint",
+      "source": "demo_assumption"
+    },
+    {
+      "node_id": "ting_kok_road_approach",
+      "name": "Ting Kok Road approach waypoint",
+      "lon": 114.2260,
+      "lat": 22.4660,
+      "kind": "waypoint",
+      "source": "public_estimate"
+    },
+    {
+      "node_id": "demo_relay_pad_tolo_harbour",
+      "name": "Demo relay or charging pad near Tolo Harbour",
+      "lon": 114.2215,
+      "lat": 22.4490,
+      "kind": "charger",
+      "source": "demo_assumption"
+    },
+    {
+      "node_id": "ting_kok_village",
+      "name": "Ting Kok Village, Tai Po",
+      "lon": 114.2245,
+      "lat": 22.4765,
+      "kind": "destination",
+      "source": "public_estimate"
+    }
+  ],
+  "data_limitations": [
+    "Keeta Drone internal API, aircraft telemetry, real flight route, launch pad, charging pad, and dispatch data are unavailable.",
+    "Coordinates and intermediate waypoints are public or demo estimates for local algorithm demonstration.",
+    "RFZ polygons come from the local GeoJSON file and are used as no-fly constraints."
+  ]
+}
